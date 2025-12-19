@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  humanizer-app:
+    build: .
+    container_name: tez_humanizer_container
+    ports:
+      - "7860:7860"  # Bilgisayarının 7860 portunu konteynere bağla
+    volumes:
+      # BİLGİSAYARDAKİ KLASÖR : KONTEYNER İÇİNDEKİ KLASÖR
+      # Modeli kopyalamak yerine "ayna" gibi yansıtıyoruz.
+      - ./models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1
